@@ -2,7 +2,7 @@ name: Telegram story alert bot
 
 on:
   schedule:
-    - cron: "17 */12 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
       - run: pip install requests
       - name: Run bot
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           IGRAMAPI_KEY: ${{ secrets.IGRAMAPI_KEY }}
           GITHUB_REPOSITORY: ${{ github.repository }}
