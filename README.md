@@ -8,9 +8,7 @@
 
 - `TELEGRAM_BOT_TOKEN`: توکن ربات تلگرام از BotFather
 - `IGRAMAPI_KEY`: کلید API از داشبورد IGramAPI
-- `GH_PAT`: یک Fine-grained Personal Access Token از GitHub با دسترسی Contents: Read and write به همین مخزن
-
-در تنظیمات **Settings → Actions → General → Workflow permissions** گزینه **Read and write permissions** را هم فعال کن.
+نیازی به ساخت توکن جداگانه GitHub نیست؛ workflow از توکن داخلی GitHub Actions با دسترسی نوشتن در همین مخزن استفاده می‌کند. در تنظیمات **Settings → Actions → General → Workflow permissions** گزینه **Read and write permissions** را فعال کن.
 
 توکن تلگرام، کلید IGramAPI و توکن GitHub را در چت یا فایل‌های مخزن قرار نده.
 
