@@ -24,7 +24,7 @@ jobs:
       - run: pip install requests
       - name: Run bot
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           IGRAMAPI_KEY: ${{ secrets.IGRAMAPI_KEY }}
           GITHUB_REPOSITORY: ${{ github.repository }}
