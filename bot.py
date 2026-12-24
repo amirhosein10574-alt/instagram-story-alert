@@ -5,6 +5,7 @@ import requests
 GH_TOKEN = os.environ["GITHUB_TOKEN"]
 TG_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 IG_KEY = os.environ["IGRAMAPI_KEY"]
+ALLOWED_CHAT_ID = os.environ["ALLOWED_CHAT_ID"].strip()
 REPO = os.environ["GITHUB_REPOSITORY"]
 FILE = "data.json"
 TG = f"https://api.telegram.org/bot{TG_TOKEN}"
@@ -74,6 +75,8 @@ def handle_updates(state):
         if not msg or not msg.get("text"):
             continue
         chat_id = str(msg["chat"]["id"])
+        if chat_id != ALLOWED_CHAT_ID:
+            continue
         parts = msg["text"].strip().split()
         cmd = parts[0].split("@")[0].lower()
         chat = state.setdefault("chats", {}).setdefault(chat_id, {"accounts": ["poursamadi"], "seen": {}, "last_check_by_account": {}})
