@@ -114,6 +114,8 @@ def check_stories(state):
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     due = {}
     for chat_id, chat in state.get("chats", {}).items():
+        if chat_id != ALLOWED_CHAT_ID:
+            continue
         checks = chat.setdefault("last_check_by_account", {})
         for username in chat.get("accounts", []):
             if checks.get(username) != today:
