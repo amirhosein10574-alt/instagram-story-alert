@@ -1,4 +1,18 @@
 {
-  "chats": {},
-  "offset": 0
+  "chats": {
+    "5012247237": {
+      "accounts": [
+        "poursamadi"
+      ],
+      "seen": {
+        "poursamadi": [
+          "4059211469489823734"
+        ]
+      },
+      "last_check_by_account": {
+        "poursamadi": "2026-12-24"
+      }
+    }
+  },
+  "offset": 65645320
 }
