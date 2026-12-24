@@ -83,47 +83,37 @@ def story_ids(data):
 
 def check_stories(state):
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-    # One daily check per chat; calls are deduplicated across chats below.
+    # Check each username at most once per UTC day per chat; successful accounts
+    # are marked independently so one failing account cannot burn credits on others.
     due = {}
     for chat_id, chat in state.get("chats", {}).items():
-        if chat.get("accounts") and chat.get("last_check") != today:
-            for username in chat["accounts"]:
+        checks = chat.setdefault("last_check_by_account", {})
+        for username in chat.get("accounts", []):
+            if checks.get(username) != today:
                 due.setdefault(username, set()).add(chat_id)
+
     results = {}
-    for username, chat_ids in due.items():
+    for username in due:
         url = f"https://api.igramapi.com/v1/profiles/{username}/stories"
         try:
             r = requests.get(url, headers={"Authorization": f"Bearer {IG_KEY}"}, timeout=35)
-            if r.status_code == 429:
-                raise RuntimeError("محدودیت درخواست سرویس؛ بررسی بعداً تکرار می‌شود.")
             r.raise_for_status()
             results[username] = (story_ids(r.json()), None)
         except Exception as e:
             results[username] = (None, str(e)[:250])
-    for chat_id, chat in state.get("chats", {}).items():
-        if chat.get("last_check") == today:
-            continue
-        had_error = False
-        for username in chat.get("accounts", []):
-            ids, error = results.get(username, (None, "نتیجه دریافت نشد"))
+
+    for username, chat_ids in due.items():
+        ids, error = results[username]
+        for chat_id in chat_ids:
+            chat = state["chats"][chat_id]
             if error:
-                had_error = True
                 send(chat_id, f"خطا در بررسی @{username}: {error}")
                 continue
             old = set(chat.get("seen", {}).get(username, []))
             new = ids - old
             if old and new:
-                send(chat_id, f"استوری جدید برای @{username} منتشر شده است.\nhttps://www.instagram.com/{username}/")
+                send(chat_id, f"استوری جدید برای @{username} منتشر شده است.\\nhttps://www.instagram.com/{username}/")
             # First successful check creates a baseline and does not alert for old stories.
             chat.setdefault("seen", {})[username] = sorted(ids)
-        if not had_error:
-            chat["last_check"] = today
+            chat.setdefault("last_check_by_account", {})[username] = today
 
-def main():
-    state, sha = load_state()
-    state = handle_updates(state)
-    check_stories(state)
-    save_state(state, sha)
-
-if __name__ == "__main__":
-    main()
