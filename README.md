@@ -8,8 +8,9 @@
 
 - `TELEGRAM_BOT_TOKEN`: توکن ربات تلگرام از BotFather
 - `IGRAMAPI_KEY`: کلید API از داشبورد IGramAPI
+- `ALLOWED_CHAT_ID`: شناسه عددی چت تلگرام خودت؛ از ربات @userinfobot بگیر
 
-توکن داخلی `GITHUB_TOKEN` به‌صورت خودکار توسط GitHub Actions ساخته می‌شود و در workflow استفاده می‌شود؛ لازم نیست آن را دستی بسازی یا ذخیره کنی.
+ربات فقط به چتی پاسخ می‌دهد که شناسه‌اش در `ALLOWED_CHAT_ID` ثبت شده باشد.\n\nتوکن داخلی `GITHUB_TOKEN` به‌صورت خودکار توسط GitHub Actions ساخته می‌شود و در workflow استفاده می‌شود؛ لازم نیست آن را دستی بسازی یا ذخیره کنی.
 
 ## شروع
 
